@@ -141,16 +141,17 @@ public abstract class AGuiScrollbar extends GuiComponent {
     }
 
     @Override
-    public boolean mouseScrolled(double mx, double my, double wheelMove, double partial) {
+    public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+        // Hardcoded: the mouse wheel is scrollY (upstream read scrollX, sideways scrolling, so the wheel never scrolled).
         if (usesWheel && getParent().isMouseOver) {
-            if (wheelMove != 0 && this.visible) {
-                wheelMove = wheelMove > 0 ? -1 : 1;
+            if (scrollY != 0 && this.visible) {
+                double wheelMove = scrollY > 0 ? -1 : 1;
                 doSetScrollPos((int) (scrollPos + wheelMove * scrollStep));
                 return true;
             }
         }
 
-        return super.mouseScrolled(mx, my, wheelMove, partial);
+        return super.mouseScrolled(mx, my, scrollX, scrollY);
     }
 
     @Override

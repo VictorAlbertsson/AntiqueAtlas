@@ -672,11 +672,12 @@ public class GuiAtlas extends GuiComponent {
     }
 
     @Override
-    public boolean mouseScrolled(double mx, double my, double wheelMove, double scrollY) {
-        double origWheelMove = wheelMove;
+    public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+        boolean handled = super.mouseScrolled(mx, my, scrollX, scrollY);
 
-        boolean handled = super.mouseScrolled(mx, my, origWheelMove, scrollY);
-
+        // Hardcoded: the mouse wheel is scrollY. Since 1.20.2 the third argument is sideways scrolling, which upstream
+        // read as the wheel, so a normal mouse wheel (scrollX always 0) never zoomed.
+        double wheelMove = scrollY;
         if (!handled && wheelMove != 0) {
             wheelMove = wheelMove > 0 ? 1 : -1;
             if (AntiqueAtlas.CONFIG.doReverseWheelZoom) {
@@ -868,6 +869,11 @@ public class GuiAtlas extends GuiComponent {
         }
         if (badDefault) def = 0.5;
         return new double[]{min, max, def};
+    }
+
+    /** Hardcoded: the pixel-to-block ratio, read by the pack's client tests. */
+    public double getMapScale() {
+        return mapScale;
     }
 
     /**
